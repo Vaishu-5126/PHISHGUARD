@@ -1,13 +1,12 @@
 # PhishGuard
 
-Checks an email or link for signs of phishing, using a machine learning model, link analysis and an optional LLM explanation.
+Checks an email or link for signs of phishing, using a machine learning model and link analysis.
 
 ## Features
 - TF-IDF and logistic regression classifier (scikit-learn)
 - Link checks that never open the link
-- LLM explanation with prompt injection safeguards (optional)
 - JWT login, bcrypt password hashing, rate limiting and private scan history
-- Tests with GitHub Actions, and a Dockerfile
+- Automated tests with GitHub Actions
 
 ## Setup (Git Bash on Windows)
 ```bash
@@ -27,21 +26,6 @@ python train.py data/Phishing_Email.csv
 ### Run
 ```bash
 cp .env.example .env               # set JWT_SECRET
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload
 ```
-Open http://localhost:8000
-
-### Test
-```bash
-pytest -q
-```
-
-## Results
-Fill this in after training: precision, recall and examples of mistakes.
-
-## Limitations
-- English emails only, and accuracy on newer scam styles is unknown.
-- A "low risk" result does not prove a message is safe.
-- Email text is sent to the LLM provider if one is configured. Use a local model for private mail.
-- The first 80 characters of each scan are saved in history.
-- Rate limits are kept in memory and reset on restart.
+Open
