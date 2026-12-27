@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header><h1>PhishGuard</h1><button id="logout" hidden>Log out</button></header>
+  <main>
+    <p id="message" role="alert"></p>
+    <form id="auth" class="card">
+      <h2>Log in or register</h2>
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="password" type="password" placeholder="Password (8+ characters)" minlength="8" required>
+      <button value="login">Log in</button>
+      <button value="register" class="alt">Register</button>
+    </form>
+    <section id="app" hidden>
+      <form id="scan" class="card">
+        <h2>Check an email or link</h2>
+        <textarea id="text" rows="8" minlength="5" maxlength="20000" placeholder="Paste the message here" required></textarea>
+        <button>Scan</button>
+      </form>
+      <div id="result" class="card" hidden>
+        <h2 id="verdict"></h2>
+        <p id="explanation"></p>
+        <ul id="reasons"></ul>
+      </div>
+      <div class="card">
+        <h2>Recent scans</h2>
+        <p id="counts"></p>
+        <ul id="history"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

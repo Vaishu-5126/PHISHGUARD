@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+scikit-learn
+pandas
+joblib
+pyjwt
+bcrypt
+python-dotenv
+httpx
+pytest
